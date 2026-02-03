@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ife ❤️ Valentine Surprise</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #fff, #ffe6ec, #ffb3c1);
+  overflow-x: hidden;
+  color: #222;
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 30px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+  animation: fadeSlide 1.2s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Buttons */
+button {
+  padding: 16px 36px;
+  border-radius: 40px;
+  border: none;
+  font-size: 17px;
+  margin: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yes { background: #e63946; color: white; }
+.no { background: white; color: #e63946; border: 2px solid #e63946; }
+
+input {
+  padding: 14px;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: float 8s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Fade-in for paragraphs */
+.fade { 
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards;
+}
+
+.fade:nth-child(2) { animation-delay: 0.5s; }
+.fade:nth-child(3) { animation-delay: 1s; }
+.fade:nth-child(4) { animation-delay: 1.5s; }
+.fade:nth-child(5) { animation-delay: 2s; }
+.fade:nth-child(6) { animation-delay: 2.5s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop muted>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK SCREEN -->
+<section id="lock">
+  <div class="card">
+    <h2>🔐 Just You</h2>
+    <p>Enter the password</p>
+    <input id="pass" placeholder="His Name ❤️">
+    <br><br>
+    <button class="yes" onclick="unlock()">Unlock</button>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro" style="display:none;">
+  <div class="card">
+    <a href="index.jpg.jpeg" target="_blank">
+  <img src="index.jpg.jpeg" alt="Us ❤️" style="width:100%; border-radius:20px; margin:20px 0;">
+</a>
+    <h1>Hi Ife ❤️</h1>
+    <p>
+      This isn’t just a website.<br><br>
+      It’s something I made with care, intention, and a lot of love — just for you.Even if we fight or have an argument or you ever leave always remember this as my first ever gift from me to you,this website is just telling little of how much I LOVE YOU and i hope you enjoy the contents because i might not be a pro but i guess i tried.ENJOY 
+    </p>
+    <button class="yes" onclick="next('q1')">Continue 💕</button>
+  </div>
+</section>
+
+<!-- QUESTION 1 -->
+<section id="q1" style="display:none;">
+  <div class="card">
+    <h1>Can I ask you something special? 😌</h1>
+    <button class="yes" onclick="growYes(this); next('q2')">Yes ❤️</button>
+    <button class="yes" onclick="growYes(this); next('q2')">Sure 💕</button>
+    <button class="yes" onclick="growYes(this); next('q2')">Of course 😍</button>
+  </div>
+</section>
+
+<!-- QUESTION 2 -->
+<section id="q2" style="display:none;">
+  <div class="card">
+    <h1>Do you trust me, even a little? 🥺</h1>
+    <button class="yes" onclick="growYes(this); next('q3')">Yes ❤️</button>
+    <button class="yes" onclick="growYes(this); next('q3')">I do 💗</button>
+    <button class="yes" onclick="growYes(this); next('q3')">Always 😘</button>
+  </div>
+</section>
+
+<!-- QUESTION 3 -->
+<section id="q3" style="display:none;">
+  <div class="card">
+    <h1>Are you smiling right now? 😏</h1>
+    <button class="yes" onclick="growYes(this); next('q4')">Maybe 😳</button>
+    <button class="yes" onclick="growYes(this); next('q4')">Of course 😍</button>
+    <button class="yes" onclick="growYes(this); next('q4')">Can’t stop 🥰</button>
+  </div>
+</section>
+
+<!-- QUESTION 4 -->
+<section id="q4" style="display:none;">
+  <div class="card">
+    <h1>Do you know how special you are to me? 😌</h1>
+    <button class="yes" onclick="showRomance()">Tell me 💗</button>
+    <button class="yes" onclick="growYes(this); next('q5')">I know ❤️</button>
+    <button class="yes" onclick="growYes(this); next('q5')">I hope so 😘</button>
+  </div>
+</section>
+
+<!-- SHORT ROMANTIC MESSAGE for "Tell me" -->
+<section id="romance" style="display:none;">
+  <div class="card">
+    <h1>MY BABY ❤️</h1>
+    <p>
+      From the very first moment I saw you, I knew my world had changed forever. Your smile, your laughter, the way your eyes light up it all makes my heart skip a beat every single day. I feel so lucky to have someone as incredible as you in my life.
+    </p>
+    <p>
+      Every little thing you do, every word you say, stays with me long after we part. You are the warmth in my coldest days, the calm in my storms, and the reason I look forward to every tomorrow. Loving you feels so natural, like I’ve known you forever.
+    </p>
+    <p>
+      I hope you always remember how deeply and truly you are loved. You are my heart, my happiness,Ife and I promise to always cherish you, laugh with you, and stand by you through everything life brings. Forever yours.
+    </p>
+    <button class="yes" onclick="next('q5')">Continue 💖</button>
+  </div>
+</section>
+
+<!-- QUESTION 5 -->
+<section id="q5" style="display:none;">
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button class="yes" onclick="growYes(this); next('q6')">YES 💘</button>
+    <button class="yes" onclick="growYes(this); next('q6')">Absolutely 💕</button>
+    <button class="no" onclick="alert('Nice try 😏❤️')">NO 💔</button>
+  </div>
+</section>
+
+<!-- QUESTION 6 -->
+<section id="q6" style="display:none;">
+  <div class="card">
+    <h1>You really said yes… 🥹</h1>
+    <button class="yes" onclick="growYes(this); next('q7')">I meant it ❤️</button>
+    <button class="yes" onclick="growYes(this); next('q7')">Of course 💗</button>
+  </div>
+</section>
+
+<!-- QUESTION 7 -->
+<section id="q7" style="display:none;">
+  <div class="card">
+    <h1>Are you ready for the surprises I made for you? 🥰</h1>
+    <button class="yes" onclick="growYes(this); next('letter')">I’m ready ❤️</button>
+    <button class="yes" onclick="growYes(this); next('letter')">Yes 💕</button>
+  </div>
+</section>
+
+<!-- FINAL LETTER SECTION (LONG VALENTINE TEXT) -->
+<section id="letter" style="display:none;">
+  <div class="card">
+    <h1>💌 To Ife Mi❤️</h1>
+    <p class="fade">
+      Happy Valentine’s Day, my love. I just want to take this moment to tell you, in every way I can, how much you mean to me. From the moment you walked into my life, everything changed for the better. Your smile has the power to light up my darkest days, and your laughter is like the sweetest music that I never want to stop hearing. 
+    </p>
+    <p class="fade">
+      Every little thing about you, from the way your eyes sparkle when you’re excited to the gentle way you care about the people around you, makes me fall for you more and more every single day. Being with you has taught me what real love feels like—the kind of love that is patient, kind, and endlessly giving. I love how we can talk about anything and everything, and even when we don’t say a word, I feel completely understood by you.
+    </p>
+    <p class="fade">
+      You make my heart feel full, my soul feel at peace, and my life feel complete. I love dreaming about our future together, imagining all the memories we will create, the adventures we will share, and the quiet, cozy moments we’ll spend just holding each other. You’ve become my safe place, my home, my best friend, and my greatest blessing all at once.
+    </p>
+    <p class="fade">
+      I hope today reminds you, even just a little, of how deeply you are loved, cherished, and admired. I am endlessly grateful for every second we’ve spent together and can’t wait to spend countless more. You are my everything, and I promise to always treasure, respect, and adore you—not just today, but every day for the rest of my life.
+    </p>
+    <p class="fade">
+      So, here’s to you, my love, my heart, my forever Valentine. I love you more than words could ever fully capture, more than the stars in the sky or the waves in the ocean, and I will spend my life showing you just how much you mean to me.
+    </p>
+
+    <!-- VIDEO EMBED -->
+    <video width="100%" controls autoplay muted playsinline>
+      <source src="index.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<script>
+let size = 1;
+
+function unlock() {
+  const pass = document.getElementById("pass").value.toLowerCase();
+  if (pass === "ayomide") {
+    const music = document.getElementById("music");
+    music.muted = false;
+    music.play();
+    hearts();
+    next('intro');
+  } else {
+    alert("Wrong password 😏");
+  }
+}
+
+function next(id) {
+  document.querySelectorAll("section").forEach(s => s.style.display="none");
+  document.getElementById(id).style.display = "flex";
+  window.scrollTo(0,0);
+}
+
+function growYes(btn) {
+  size += 0.1;
+  btn.style.transform = `scale(${size})`;
+}
+
+function hearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = Math.random() > 0.5 ? "❤️" : Math.random() > 0.5 ? "💗" : "🖤";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }, 300);
+}
+
+// SHOW SHORT ROMANTIC MESSAGE
+function showRomance() {
+  document.querySelectorAll("section").forEach(s => s.style.display="none");
+  document.getElementById("romance").style.display = "flex";
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
